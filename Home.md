@@ -19,6 +19,8 @@ As of October 2021 Ping's engineering phases are below.
 
 **Phase 2**
 * Control buoyancy to control depth
+** Design a buoyancy engine
+** Perform 1-D depth control
 
 **Phase**
 * Basic sub-surface control & navigation
