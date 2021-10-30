@@ -13,6 +13,8 @@ This project will explore several phases and design integrations that achieve in
 
 As of October 2021 Ping's engineering phases are below.
 
+### Ping Project Phases
+
 **Phase 1**
 * Build neutrally buoyant pressure vessel and enclosure
 * Achieve surface propulsion and navigation
@@ -25,6 +27,12 @@ As of October 2021 Ping's engineering phases are below.
 **Phase**
 * Basic sub-surface control & navigation
 ** The baseline operation is to use a buoyancy engine for propulsion and underwater navigation is fairly relaxed between surfacing events
+
+### Technology Phases
+
+The project will utilize exisiting technology to implement key difficult components/systems of the vehicle. Specifically the control system will attempt to use existing autonomous guidance, navigation, and control computing products to jumpstart development. As needed, or for educational reasons I would like to implement custom control systems (i.e. PID controllers) within a prototype or build version/variant. 
+
+Given the open source autonomous GNC computing is focused heavily on the drone market and power hungry a more custom solution may be needed for a full long-duration mission to maintain battery life.
 
 
 # Who is The Project Creator
