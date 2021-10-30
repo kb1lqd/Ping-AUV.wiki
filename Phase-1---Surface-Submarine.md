@@ -9,3 +9,12 @@ _NOTE: As of 10-30-2021 this is an in-progress requirements capture._
 3. Must perform navigation between specified surface waypoints of a predefined mission route without external communication
 4. Must be capable of providing engineering telemetry remotely
 5. Must be capable of remote manual control
+
+# System Overview
+
+This section discusses the Ping Phase 1 system architecture at various levels of fidelity.
+
+## Functional System Architecture
+
+The functional system architecture lays our the high level required functions of the system needed to meet the design requirements. Functions may represent one or more physical sub-systems withing the vehicle.
+
