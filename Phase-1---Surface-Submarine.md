@@ -18,3 +18,4 @@ This section discusses the Ping Phase 1 system architecture at various levels of
 
 The functional system architecture lays our the high level required functions of the system needed to meet the design requirements. Functions may represent one or more physical sub-systems withing the vehicle.
 
+![Ping AUV - Phase 1 - Functional Architecture](https://github.com/kb1lqd/Ping-AUV/raw/main/Wiki_Support/Phase%201/Architecture/Phase%201%20-%20Top%20Level%20System%20Architecture.png)
