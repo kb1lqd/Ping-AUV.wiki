@@ -1,2 +1,11 @@
 Phase 1 of the Ping AUV project is a surface operating AUV that never fully submerges, at minimum a conning tower or equivelent is above the surface to maintain communications.
 
+# Requirements
+
+_NOTE: As of 10-30-2021 this is an in-progress requirements capture._
+
+1. Must be capable of performing 30 minutes of cruise speed operation
+2. Must be capable of a minimum 2kt cruise speed operation
+3. Must perform navigation between specified surface waypoints of a predefined mission route without external communication
+4. Must be capable of providing engineering telemetry remotely
+5. Must be capable of remote manual control
