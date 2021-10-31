@@ -120,4 +120,73 @@ Required Hardware (Autonomous Use):
 
 Note, using the PixHawk 4 may need some mix-match/custom boards. The Pixhawk 4 has a $50 Power Management Board that combines the Power Supply and Power Sense module functions but I'm not sure if it's compatible with Ardusub? Can I / Should I just make this on a custom board? http://www.holybro.com/product/pixhawk-4-power-module-pm07/
 
+![](https://docs.px4.io/master/assets/img/pixhawk4-connectors.6ec2ef1d.jpg)
+
+### Connectors
+
+Pixhawk 4 uses the JST GH series connectors with option latch. 
+
+## Power Sense Module
+
+The required power sense module is simply a voltage and current monitor as described by Blue Robotics. Reading the Pixhawk 4 documentations there are 3 methods of supported power monitoring (worst to best).
+
+* Basic Battery Settings
+  * Voltage based battery estimation (Blue Robotics Power Sense Module)
+* Voltage Base With Load Estimation
+  * Voltage sense capacity accounting for current loading of the battery
+* Voltage based Estimation with Current Integration
+  * Integrating power used over time
+
+
+It appear that Ardupilot (Ardusub) [mission planner configures the power module configuration](https://ardupilot.org/copter/docs/common-power-module-configuration-in-mission-planner.html) based on predefined modules or a "Other" custom setting. Implementing a custom power module would simply need to provide a the correct ADC input voltage range to the Pixhawk 4 and provide configuration scaling to the voltage and current sense. Per the [Pixhawk 4 connector documentation](https://github.com/pixhawk/Pixhawk-Standards/blob/master/DS-009%20Pixhawk%20Connector%20Standard.pdf#dronecode_debug) the signals into the power module input are:
+
+* **Voltage:** 0-3.3V for a range of 0-50A (Assumed typo in document, 0-50V)
+  * Clearly they don't have much about low end accuracy with a single voltage rail op-amp
+* **Current:** 0-3.3V for a range of 0-60A, 0-3.3V for a range of 0-120A
+  * Clearly they don't have much about low end accuracy with a single voltage rail op-amp
+
+## Power Supply
+
+This hardware specifies the battery used and the DC/DC regulator(s). For the Pixhawk 4 (and Blue Origin specified Pixhawk 1) there is only a need for a 5V regulator. I'm baselining making this into a custom PCB with the power sense module so I need to provide +5V at ~Amps at minimium. The Blue Robotics regulator is +5V at 6A. 
+
+This regulator powers:
+
+* Pixhawk 4
+* Raspberry Pi
+* Servos (expected)
+
+## Electronic Speed Controllers (ESC's)
+
+Blue Robotics states that only the Blue Robotics ESC is known to work with ArduSub but this appears like a standard ESC. The [Blue Robotics ESC open sourced apparently](https://github.com/bluerobotics/BlueESC).
+
+* ESC accepts battery voltage for power input
+  * Regulates via TPS70950 LDO +5V logic power for onboard electronics
+* Atmega8 MCU for control
+  * Accepts PWM for input control based (1100us reverse, 1500us stopped, 1900us forward)
+  * Bi-directional control is not common in hobby ESC's
+  * I2C
+* Potted, heatsunk, supports 25A in air 35A+ cooling into water
+* Made to work with the [Blue Robotics T200 Thruster](https://bluerobotics.com/store/thrusters/t100-t200-thrusters/t200-thruster-r2-rp/)
+  * 7-20V, 24A-32A (390W-645W) - 12V-16V is recommended efficiency operation
+  * 5.25 kg f of force
+
+The schematic shows:
+
+* Atmega8A MCU
+  * Programmable via PWM pin using bootloader (usblinker)
+* LEDs
+* ESC Current Sense (ACS7XX12-WFQFN)
+* Temperature Sense
+* 5V LDO Regulator
+* 3-Phase motor voltage sense
+* 3-Phase Push-Pull MOSFET drivers
+
+For the first design I should just buy a thruster and ESC as they work. I would like to both integrate the thruster into a PCBA and possible replace the thruster with a more low-power design.
+
+
+## Tether Cable (Engineering)
+
+Neutrally buoyant cable per Blue Robotics [Link](https://bluerobotics.com/product-category/cables-connectors/cables/)
+
+
 
