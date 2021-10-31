@@ -99,16 +99,16 @@ To take full advantage of ArduSub the project will use the Pixhawk V1.
 Required Hardware (Autonomous Use):
 
 * Autopilot Computer (Pixhawk)
-** Pixhawk 1 is end-of-life and only available in kits if even in stock
-** No direct replacement but Blue Robotics is in design phase of a replacement
-** Alternatives
-*** Pixhawks 2.4.8 may be possible: [Link](https://discuss.bluerobotics.com/t/using-a-pixhawk-2-4-8-as-the-autopilot/10788/7)
-*** Pixhawk 4 possible using ArduSub branch: [Link](https://discuss.bluerobotics.com/t/leak-detector-bar30-firmware-pixhawk4/10143)
-**** Pixhawk 4 confirmed working in BR forum [Link](https://discuss.bluerobotics.com/t/ardusub-is-v4-0-1-support-for-pixhawk/9770/4)
-**** "[Pixhawk 4 works](https://discuss.bluerobotics.com/t/leak-detector-bar30-firmware-pixhawk4/10143)"
-**** [2018 development ArduSub works with Pixhawk 4 - ArduSub 3.6 will be compatible](https://discuss.bluerobotics.com/t/is-ardusub-compatible-with-pixhawk-4/2985)
-**** Ardusub 3.6 Apparently release in 2020: [Link](https://github.com/ArduPilot/ardupilot/milestone/37?closed=1)
-**** Pixhawks 4 BR ~kinda Support: [Link](https://discuss.bluerobotics.com/t/ardusub-compatible-with-pixhawk-4/8409)
+  * Pixhawk 1 is end-of-life and only available in kits if even in stock
+  * No direct replacement but Blue Robotics is in design phase of a replacement
+  * Alternatives
+  * Pixhawks 2.4.8 may be possible: [Link](https://discuss.bluerobotics.com/t/using-a-pixhawk-2-4-8-as-the-autopilot/10788/7)
+  * Pixhawk 4 possible using ArduSub branch: [Link](https://discuss.bluerobotics.com/t/leak-detector-bar30-firmware-pixhawk4/10143)
+     * Pixhawk 4 confirmed working in BR forum [Link](https://discuss.bluerobotics.com/t/ardusub-is-v4-0-1-support-for-pixhawk/9770/4)
+     * "[Pixhawk 4 works](https://discuss.bluerobotics.com/t/leak-detector-bar30-firmware-pixhawk4/10143)"
+     * [2018 development ArduSub works with Pixhawk 4 - ArduSub 3.6 will be compatible](https://discuss.bluerobotics.com/t/is-ardusub-compatible-with-pixhawk-4/2985)
+     * Ardusub 3.6 Apparently release in 2020: [Link](https://github.com/ArduPilot/ardupilot/milestone/37?closed=1)
+     * Pixhawks 4 BR ~kinda Support: [Link](https://discuss.bluerobotics.com/t/ardusub-compatible-with-pixhawk-4/8409)
 
 * Companion Computer (Raspberry Pi 3)
 * ESC's (For thruster(s) control)
