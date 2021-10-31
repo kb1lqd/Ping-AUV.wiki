@@ -49,9 +49,72 @@ The functional system architecture lays our the high level required functions of
 ** This is a desirement
 
 ## GNC Computing Selection
-The heart of the project is the autonomous GNC that utilizes sensor and actuators to perform the predefined waypoint mission. This in a fairly intensive and involved sub-system and Phase 1 will utilize existing platforms to achieve its goals to minimize the effort needed to fulfil the high level vehicle assembly and mission goals.
+The heart of the project is the autonomous GNC that utilizes sensor and actuators to perform the predefined waypoint mission. This in a fairly intensive and involved sub-system and Phase 1 will utilize existing platforms to achieve its goals to minimize the effort needed to fulfil the high level vehicle assembly and mission goals. Future project phases may incorporate custom forks or completely custom GNC control code either for long duration support (i.e to support very low power consumption) or for learning.
 
 Existing GNC Computing Platforms:
 
 * [Ardupilot](https://ardupilot.org/) (Ardusub)
-* 
+** Focused on autonomy - Powerhouse use and community
+** "Ardusub" works on a specific APM software and specific hardware
+* [PX4](https://px4.io/)
+** Essentially a BSD version of Ardupilot (not a clone though) - Focused on autonomy
+** Apparently used on AUV's
+* [LibrePilot](https://www.librepilot.org/site/index.html) (running [CleanFlight](https://github.com/cleanflight/cleanflight)
+** Focused on FPV - not autonomous
+* There are several others like LibrePilot that are again focused on FPV not autonomous vehicles.
+
+
+### Ardupilot
+**Pro's**
+* Well supported as a generic open source project with "Ardusub" being a specific variant focusing on UUV operations.
+** Ardusub is maintained by Blue Robotics - Using somewhat older official hardware support as of October 2021
+** Ardusub supports basic functions needed (Waypoint following, depth control, some IO control)
+* Appears to be relatively easy to develop - large community to support - basic functions already exist.
+
+**Con's**
+* Ardusub is a relatively niche use of Ardupilot
+
+### PX4
+
+**Pro's**
+* Highly developed and professional supporting many "airframe" configurations including UUV's (submersibles)
+** Used on Blue Robotics BlueROV2
+** Used on "Sub" "[Hippocampus UUV](http://dronecode.diyrobocars.com/hippocampus-auv-swarm-px4/)"
+*** Using a customized version of the PX4 code ([PX4 UUV Fork](https://github.com/EugenSol/HippoC), [PX4 UUV Airframe](https://docs.px4.io/master/en/airframes/airframe_reference.html#underwater-robot-2))
+* Supports MAVLink communications
+
+**Con's**
+* UUV support is very limited - Appears to be specific BlueROV2 support and a custom fork for Hippocampus UUV
+** Not officially supported by Blue Robotics
+* Appears to be limited UUV support
+
+## GNC Computing Selection - ArduPilot
+
+The Ardupilot GNC computing was selected as the barrier to entry is the lowest, already supporting the main functions desired (depth control, waypoint following, communications). It appears that the primary power use is the companion computer that is not actually "needed" as it provides the MAVLink communications support and other high level functions such as video transmission or custom computer vision computing.
+
+## Ardupilot - Hardware Support
+
+To take full advantage of ArduSub the project will use the Pixhawk V1. 
+
+Required Hardware (Autonomous Use):
+
+* Autopilot Computer (Pixhawk)
+** Pixhawk 1 is end-of-life and only available in kits if even in stock
+** No direct replacement but Blue Robotics is in design phase of a replacement
+** Alternatives
+*** Pixhawks 2.4.8 may be possible: [Link](https://discuss.bluerobotics.com/t/using-a-pixhawk-2-4-8-as-the-autopilot/10788/7)
+*** Pixhawk 4 possible using ArduSub branch: [Link](https://discuss.bluerobotics.com/t/leak-detector-bar30-firmware-pixhawk4/10143)
+**** Pixhawk 4 confirmed working in BR forum [Link](https://discuss.bluerobotics.com/t/ardusub-is-v4-0-1-support-for-pixhawk/9770/4)
+**** "[Pixhawk 4 works](https://discuss.bluerobotics.com/t/leak-detector-bar30-firmware-pixhawk4/10143)"
+**** [2018 development ArduSub works with Pixhawk 4 - ArduSub 3.6 will be compatible](https://discuss.bluerobotics.com/t/is-ardusub-compatible-with-pixhawk-4/2985)
+**** Ardusub 3.6 Apparently release in 2020: [Link](https://github.com/ArduPilot/ardupilot/milestone/37?closed=1)
+**** Pixhawks 4 BR ~kinda Support: [Link](https://discuss.bluerobotics.com/t/ardusub-compatible-with-pixhawk-4/8409)
+
+* Companion Computer (Raspberry Pi 3)
+* ESC's (For thruster(s) control)
+* Power Sense Module (battey V and I sense required)
+* Power Supply (DC/DC converter)
+* Tether (for topside computer high bandwidth) - Not needed for Autonomous operation.
+
+
+
