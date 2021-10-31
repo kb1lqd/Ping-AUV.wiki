@@ -98,7 +98,8 @@ To take full advantage of ArduSub the project will use the Pixhawk V1.
 
 Required Hardware (Autonomous Use):
 
-* Autopilot Computer (Pixhawk)
+* Autopilot Computer (Pixhawk 4)
+  * $170, Dimensions: 44x84x12mm, Weight(plastic case): 33.3g, Weight(aluminum case): 49g, [Link](https://shop.holybro.com/pixhawk-4_p1089.html?)
   * Pixhawk 1 is end-of-life and only available in kits if even in stock
   * No direct replacement but Blue Robotics is in design phase of a replacement
   * Alternatives
