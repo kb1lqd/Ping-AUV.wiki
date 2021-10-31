@@ -22,7 +22,7 @@ The functional system architecture lays our the high level required functions of
 
 **Functional Architecture Blocks**
 
-* **Guidance, Navigation, and Control computing:** Provides computation that accepts sensor input (location, attitude, etc...) and provides actuation output based on the desired waypoint mission planned.
+* **Guidance, Navigation, and Control (GNC) computing:** Provides computation that accepts sensor input (location, attitude, etc...) and provides actuation output based on the desired waypoint mission planned.
 ** This is required to achieve requirement 3
 
 * **Wireless Communications:** Radio frequency communications suffient to achieve the project requirements
@@ -47,3 +47,11 @@ The functional system architecture lays our the high level required functions of
 
 * **Environmental Sensing:** Sensing of the local environment (e.g. Air/water temperature).
 ** This is a desirement
+
+## GNC Computing Selection
+The heart of the project is the autonomous GNC that utilizes sensor and actuators to perform the predefined waypoint mission. This in a fairly intensive and involved sub-system and Phase 1 will utilize existing platforms to achieve its goals to minimize the effort needed to fulfil the high level vehicle assembly and mission goals.
+
+Existing GNC Computing Platforms:
+
+* [Ardupilot](https://ardupilot.org/) (Ardusub)
+* 
