@@ -118,4 +118,6 @@ Required Hardware (Autonomous Use):
 * Tether (for topside computer high bandwidth) - Not needed for Autonomous operation.
 
 
+Note, using the PixHawk 4 may need some mix-match/custom boards. The Pixhawk 4 has a $50 Power Management Board that combines the Power Supply and Power Sense module functions but I'm not sure if it's compatible with Ardusub? Can I / Should I just make this on a custom board? http://www.holybro.com/product/pixhawk-4-power-module-pm07/
+
 
