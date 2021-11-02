@@ -94,7 +94,9 @@ The Ardupilot GNC computing was selected as the barrier to entry is the lowest, 
 
 ## Ardupilot - Hardware Support
 
-To take full advantage of ArduSub the project will use the Pixhawk V1. 
+To take full advantage of ArduSub the project will use the Pixhawk 4.
+
+NOTE 11-1-2021: [2018 - Ardusub doesn't explicitly support forward moving submersibles using control surfaces](https://discuss.bluerobotics.com/t/scale-remote-control-submarine-application/2668/2) 
 
 Required Hardware (Autonomous Use):
 
